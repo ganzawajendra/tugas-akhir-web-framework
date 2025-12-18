@@ -19,7 +19,6 @@ class RegisterController extends Controller
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:6|confirmed'
         ]);
-
         $newUser = User::create([
             'name' => $request->name,
             'email' => $request->email,
@@ -27,10 +26,7 @@ class RegisterController extends Controller
             'role' => 'user',
             'email_verified_at' => now(),
         ]);
-
         Auth::login($newUser);
-
         return redirect()->route('student.dashboard');
     }
-
 }

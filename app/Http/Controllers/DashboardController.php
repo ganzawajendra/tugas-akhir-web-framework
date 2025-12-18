@@ -8,10 +8,8 @@ use Illuminate\Http\Request;
 class DashboardController extends Controller
 {
     public function admin(){
-
         $totalStudent = User::where('role', 'user')->count();
         return view('dashboard.admin', compact('totalStudent'));
-
     }
 
     public function student(){
@@ -30,7 +28,6 @@ class DashboardController extends Controller
     public function deleteUser($id){
         $user = User::findOrFail($id);
         $user->delete();
-
         return redirect()->route('admin.manage-users')->with('success', 'Pengguna berhasil dihapus.');
     }
 }

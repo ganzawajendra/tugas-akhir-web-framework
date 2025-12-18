@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\CapstoneGroupController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -25,6 +26,7 @@ Route::group(['middleware' => ['auth', 'checkRole:admin']], function(){
 
 Route::group(['middleware' => ['auth', 'checkRole:user']], function(){
     Route::get('/dashboard', [DashboardController::class, 'student'])->name('student.dashboard');
+    Route::get('/capstone-group', [CapstoneGroupController::class, 'student'])->name('student.capstone-group');
 });
 
 Route::middleware(['auth'])->group(function () {
