@@ -17,13 +17,15 @@ class RegisterController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:6|confirmed'
+            'password' => 'required|min:6|confirmed',
+            'learning_path' => 'required|in:Front-End Web & Back-End,React & Back-End,Machine Learning',
         ]);
         $newUser = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => bcrypt($request->password),
             'role' => 'user',
+            'learning_path' => $request->learning_path,
             'email_verified_at' => now(),
         ]);
         Auth::login($newUser);

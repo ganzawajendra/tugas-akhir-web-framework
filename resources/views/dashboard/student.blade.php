@@ -4,24 +4,43 @@
 
 @section('dashboard_content')
 <div>
-    <div class="w-full border-b-2 border-gray-300 mb-6">
-        <h1 class="text-3xl font-bold text-gray-900">Dashboard Student</h1>
+    <div class="w-full border-b-2 border-gray-300 mb-6 pb-2">
+        <h1 class="text-3xl font-medium text-gray-900">Dashboard Student</h1>
     </div>
     <div class="mb-6">
         <h2 class="text-2xl">Capstone Project</h2>
         <p class="text-gray-500">Capstone Project adalah proyek akhir yang dirancang untuk mengaplikasikan pengetahuan dan keterampilan yang telah Anda pelajari selama program bootcamp. Proyek ini bertujuan untuk memberikan pengalaman praktis dalam menyelesaikan masalah dunia nyata melalui kolaborasi tim dan inovasi teknologi.</p>
     </div>
-    <div class="bg-green-100 border-l-4 border-green-500 rounded-md py-2 px-5">
-        <h3 class="text-lg">Anda terdaftar di <span class="font-medium text-green-700">Tim Glory</span></h3>
-        <p class="text-gray-600">Anda berperan sebagai <span class="font-medium">Back-End Developer</span> dalam tim ini, dan bertanggung jawab untuk mengembangkan aplikasi capstone project.</p>
-        <div class="ml-5 mt-2">
-            <span class="font-medium text-sm">List Anggota Tim</span>
-            <ul class="list-disc list-inside text-sm text-gray-700">
-                <li>Budi Utomo - Front-End Developer</li>
-                <li>Sri Wahyuni - Fullstack Developer</li>
-                <li>Rahmat Ramadhan - Machine Learning</li>
-            </ul>
+
+    @if ($group)
+        @if ($group->status === 'pending')
+            <div class="bg-yellow-100 border-l-4 border-yellow-700 px-4 py-2 flex items-start justify-between rounded-md">
+                <div>
+                    <h2 class="text-lg font-medium text-yellow-700">Capstone Group Pending</h2>
+                    <p class="text-sm text-gray-600">Terdaftar di <span>{{ $group->group_name }}</span></p>
+                </div>
+                <div class="bg-yellow-200 px-2 py-1 rounded-md">
+                    <p class="text-yellow-700 font-medium text-sm">{{ $group->status }}</p>
+                </div>
+            </div>
+        @elseif ($group->status === 'approved')
+            <div class="bg-green-100 border-l-4 border-green-700 px-4 py-2 flex items-start justify-between rounded-md">
+                <div>
+                    <h2 class="text-lg font-medium text-green-700">Capstone Group Active</h2>
+                    <p class="text-sm text-gray-600">Terdaftar di <span>{{ $group->group_name }}</span></p>
+                </div>
+                <div class="bg-green-200 px-2 py-1 rounded-md">
+                    <p class="text-green-700 font-medium text-sm">{{ $group->status }}</p>
+                </div>
+            </div>
+        @endif
+    @else
+        <div class="bg-gray-100 border-l-4 border-gray-700 px-4 py-2 flex items-start justify-between rounded-md">
+            <div>
+                <h2 class="text-lg font-medium text-gray-700">Anda belum memiliki Group</h2>
+                <p class="text-sm text-gray-600">Silahkan untuk membuat group dengan teman Anda</p>
+            </div>
         </div>
-    </div>
+    @endif
 </div>
 @endsection

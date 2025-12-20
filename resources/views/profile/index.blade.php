@@ -3,8 +3,8 @@
 @section('title', 'Dashboard Tim')
 
 @section('dashboard_content')
-<div class="w-full border-b-2 border-gray-300 mb-6">
-        <h1 class="text-3xl font-bold text-gray-900">Detail Akun Anda</h1>
+<div class="w-full border-b-2 border-gray-300 mb-6 pb-2">
+        <h1 class="text-3xl font-medium text-gray-900">Detail Akun Anda</h1>
     </div>
 
     <div class="space-y-6">

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CapstoneGroup;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -13,7 +14,10 @@ class DashboardController extends Controller
     }
 
     public function student(){
-        return view('dashboard.student');
+        $user = auth()->user();
+        $iDgroup = $user->capstone_group_id;
+        $group = CapstoneGroup::find($iDgroup);
+        return view('dashboard.student', compact('iDgroup', 'group'));
     }
 
     public function manageUsers(){

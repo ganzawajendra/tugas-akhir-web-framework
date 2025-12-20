@@ -27,6 +27,8 @@ Route::group(['middleware' => ['auth', 'checkRole:admin']], function(){
 Route::group(['middleware' => ['auth', 'checkRole:user']], function(){
     Route::get('/dashboard', [DashboardController::class, 'student'])->name('student.dashboard');
     Route::get('/capstone-group', [CapstoneGroupController::class, 'student'])->name('student.capstone-group');
+    Route::get('/capstone-group/add', [CapstoneGroupController::class, 'addGroup'])->name('student.capstone-group.add');
+    Route::post('/capstone-group/store', [CapstoneGroupController::class, 'store'])->name('student.capstone-group.store');
 });
 
 Route::middleware(['auth'])->group(function () {

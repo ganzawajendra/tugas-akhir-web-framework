@@ -22,6 +22,8 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'capstone_group_id',
+        'learning_path',
         'email_verified_at',
     ];
 

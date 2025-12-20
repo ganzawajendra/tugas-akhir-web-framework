@@ -59,6 +59,26 @@
                     </div>
 
                     <div class="mb-5">
+                        <label for="learning_path" class="block font-medium text-sm text-gray-700">Learning Path</label>
+                        <select id="learning_path" name="learning_path" required
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-gray-900 placeholder-gray-400 transition duration-150 ease-in-out">
+                            <option value="" disabled selected>Pilih Learning Path Anda</option>
+                            <option value="Front-End Web & Back-End" {{ old('learning_path') == 'Front-End Web & Back-End' ? 'selected' : '' }}>
+                                Front-End Web & Back-End
+                            </option>
+                            <option value="React & Back-End" {{ old('learning_path') == 'React & Back-End' ? 'selected' : '' }}>
+                                React & Back-End
+                            </option>
+                            <option value="Machine Learning" {{ old('learning_path') == 'Machine Learning' ? 'selected' : '' }}>
+                                Machine Learning
+                            </option>
+                        </select>
+                        @error('learning_path')
+                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="mb-5">
                         <label for="password" class="block text-md text-gray-900 mb-2">Password</label>
                         <input id="password" type="password" name="password" required autocomplete="new-password" placeholder="••••••••"
                                class="w-full px-4 py-2 border border-gray-300 rounded-lg">

@@ -58,6 +58,7 @@
                             $dashboardActive = Request::routeIs('student.dashboard');
                             $profileActive = Request::routeIs('profile');
                             $capstoneGroupActive = Request::routeIs('student.capstone-group');
+                            $addCapstoneGroupActive = Request::routeIs('student.capstone-group.add');
                         @endphp
 
                     <h2 class="text-xl font-bold text-gray-800 mb-6 border-b pb-2">Navigasi Student</h2>
@@ -68,7 +69,7 @@
                             </a>
                     <a href="{{ route('student.capstone-group') }}"
                        class="flex items-center p-2 text-base font-semibold rounded-lg transition duration-150
-                              {{ $capstoneGroupActive ? 'bg-blue-600 text-white shadow-md' : 'text-gray-700 hover:bg-gray-100' }}">
+                              {{ $capstoneGroupActive || $addCapstoneGroupActive ? 'bg-blue-600 text-white shadow-md' : 'text-gray-700 hover:bg-gray-100' }}">
                               Capstone Group
                             </a>
 
