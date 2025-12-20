@@ -19,6 +19,11 @@ class CapstoneGroupController extends Controller
         return view('capstoneGroup.student', compact('group'));
     }
 
+    public function admin(){
+        $allGroups = CapstoneGroup::all();
+        return view('capstoneGroup.admin', compact('allGroups'));
+    }
+
     public function addGroup()
     {
         $useCases = UseCase::where('isActive', true)->get();

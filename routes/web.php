@@ -20,7 +20,7 @@ Route::post('/register', [RegisterController::class, 'register'])->name('registe
 Route::group(['middleware' => ['auth', 'checkRole:admin']], function(){
     Route::get('/admin/dashboard', [DashboardController::class, 'admin'])->name('admin.dashboard');
     Route::get('/admin/manage-users', [DashboardController::class, 'manageUsers'])->name('admin.manage-users');
-
+    Route::get('/admin/manage-capstone-groups', [CapstoneGroupController::class, 'admin'])->name('admin.manage-capstone-groups');
     Route::delete('/admin/manage-users/{id}', [DashboardController::class, 'deleteUser'])->name('admin.delete-user');
 });
 

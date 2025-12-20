@@ -15,6 +15,7 @@
                         // Cek apakah route Admin Dashboard yang aktif
                         $dashboardActive = Request::routeIs('admin.dashboard');
                         $manageUsersActive = Request::routeIs('admin.manage-users');
+                        $manageCapstoneGroupsActive = Request::routeIs('admin.manage-capstone-groups');
                         $profileActive = Request::routeIs('profile');
                     @endphp
 
@@ -23,33 +24,29 @@
                     <a href="{{ route('admin.dashboard') }}"
                        class="flex items-center p-2 text-base font-semibold rounded-lg transition duration-150
                               {{ $dashboardActive ? 'bg-blue-600 text-white shadow-md' : 'text-gray-700 hover:bg-gray-100' }}">
-                              <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10v11h18V10M3 10l9-6 9 6M3 10h18"></path></svg>
                               Dashboard
                             </a>
 
-                    <a href="#"
-                            class="flex items-center p-2 text-base font-semibold rounded-lg transition duration-150">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <p
+                            class="flex items-center p-2 text-base font-semibold rounded-lg transition duration-150 text-gray-400">
                             Manage Timelines
-                    </a>
+                    </p>
 
-                    <a href="#"
-                        class="flex items-center p-2 text-base font-semibold rounded-lg transition duration-150">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2-4v4m0 0v-4m0 4h-4m4 0v4m0-4h-4"></path></svg>
-                            Manage Documents
+                    <a href="{{ route('admin.manage-capstone-groups') }}"
+                        class="flex items-center p-2 text-base font-semibold rounded-lg transition duration-150
+                        {{ $manageCapstoneGroupsActive ? 'bg-blue-600 text-white shadow-md' : 'text-gray-700 hover:bg-gray-100' }}">
+                        Manage Capstone Groups
                      </a>
 
                     <a href="{{ route('admin.manage-users') }}"
                         class="flex items-center p-2 text-base font-semibold rounded-lg transition duration-150
                         {{ $manageUsersActive ? 'bg-blue-600 text-white shadow-md' : 'text-gray-700 hover:bg-gray-100' }}">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14c-4.418 0-8 2.067-8 4.602V21h16v-2.398c0-2.535-3.582-4.602-8-4.602z"></path></svg>
-                            Manage Users
+                        Manage Users
                     </a>
                     <a href="{{ route('profile') }}"
                         class="flex items-center p-2 text-base font-semibold rounded-lg transition duration-150
                               {{ $profileActive ? 'bg-blue-600 text-white shadow-md' : 'text-gray-700 hover:bg-gray-100' }}">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14c-4.418 0-8 2.067-8 4.602V21h16v-2.398c0-2.535-3.582-4.602-8-4.602z"></path></svg>
-                            Profile
+                        Profile
                     </a>
 
                     @else

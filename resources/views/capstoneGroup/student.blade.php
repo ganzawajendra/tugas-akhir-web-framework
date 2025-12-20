@@ -69,7 +69,7 @@
                 <div class="border border-gray-300 px-4 py-2 rounded space-y-3">
                     <div>
                         <p class="text-xs uppercase text-gray-500">Leader</p>
-                        <span class="text-md font-medium">{{ $group->leader->name }} | Learning Path</span>
+                        <span class="text-md font-medium">{{ $group->leader->name }} | {{$group->leader->learning_path}}</span>
                     </div>
                     @if($group->members)
                         @foreach($group->members as $member)
@@ -77,7 +77,7 @@
                                 {{-- Isi data member --}}
                                 <div>
                                     <p class="text-xs uppercase text-gray-500">Member</p>
-                                    <span class="text-md font-medium">{{ $member->name }} | Learning Path</span>
+                                    <span class="text-md font-medium">{{ $member->name }} | {{$member->learning_path}}</span>
                                 </div>
                             @endif
                         @endforeach
