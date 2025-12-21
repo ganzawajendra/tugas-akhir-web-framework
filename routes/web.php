@@ -22,6 +22,8 @@ Route::group(['middleware' => ['auth', 'checkRole:admin']], function(){
     Route::get('/admin/manage-users', [DashboardController::class, 'manageUsers'])->name('admin.manage-users');
     Route::get('/admin/manage-capstone-groups', [CapstoneGroupController::class, 'admin'])->name('admin.manage-capstone-groups');
     Route::delete('/admin/manage-users/{id}', [DashboardController::class, 'deleteUser'])->name('admin.delete-user');
+    Route::get('/admin/manage-capstone-groups/{id}/edit', [CapstoneGroupController::class, 'editCapstoneGroup'])->name('admin.edit-capstone-group');
+    Route::put('/admin/manage-capstone-groups/{id}', [CapstoneGroupController::class, 'updateCapstoneGroup'])->name('admin.update-capstone-group');
 });
 
 Route::group(['middleware' => ['auth', 'checkRole:user']], function(){

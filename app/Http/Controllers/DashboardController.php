@@ -21,7 +21,7 @@ class DashboardController extends Controller
     }
 
     public function manageUsers(){
-        $users = User::all();
+        $users = User::with('capstoneGroup')->get();
         return view('users.admin', compact('users'));
     }
 

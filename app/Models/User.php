@@ -49,4 +49,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function capstoneGroup()
+    {
+        return $this->belongsTo(CapstoneGroup::class, 'capstone_group_id');
+    }
 }

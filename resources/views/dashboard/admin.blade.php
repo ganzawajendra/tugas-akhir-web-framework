@@ -11,7 +11,7 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
         <div class="bg-blue-100 p-6 rounded-lg shadow">
-            <h3 class="text-xl font-semibold text-blue-700 mb-2">Anggota Tim</h3>
+            <h3 class="text-xl font-semibold text-blue-700 mb-2">Total Mahasiswa</h3>
             <p class="text-3xl font-bold text-blue-900">{{ $totalStudent }} Mahasiswa</p>
             <p class="text-sm text-gray-500 mt-2">Peran dan detail anggota.</p>
         </div>

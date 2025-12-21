@@ -3,7 +3,9 @@
 @section('title', 'Manajemen Pengguna')
 
 @section('dashboard_content')
-<h1 class="text-3xl font-bold text-gray-900 mb-6">Manajemen Pengguna (Student & Admin)</h1>
+    <div class="w-full border-b-2 border-gray-300 mb-6 pb-2">
+        <h1 class="text-3xl font-medium text-gray-900">Manage Users (Student & Admin)</h1>
+    </div>
 
 {{-- Tambahkan pesan sukses/error dari Controller, misalnya setelah Hapus --}}
 @if (session('success'))
@@ -25,6 +27,7 @@
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama</th>
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Capstone Group</th>
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status Verifikasi</th>
                 {{-- Ubah perataan header aksi menjadi kanan --}}
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
@@ -47,6 +50,16 @@
                     <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $roleClass }}">
                         {{ $user->role }}
                     </span>
+                    </td>
+
+                    <td class="px-6 py-4 whitespace-nowrap text-sm">
+                        @if ($user->capstone_group_id && $user->capstoneGroup)
+                            <p class="text-gray-500">
+                                {{ $user->capstoneGroup->group_name }}
+                            </p>
+                        @else
+                            <span class="text-gray-400 italic">-</span>
+                        @endif
                     </td>
 
                     {{-- Status Verifikasi --}}

@@ -31,6 +31,28 @@ class CapstoneGroupController extends Controller
         return view('capstoneGroup.add-group', compact('useCases', 'availableUsers'));
     }
 
+    public function editCapstoneGroup($id){
+        $group = CapstoneGroup::with(['leader', 'members'])->findOrFail($id);
+        $useCases = UseCase::where('isActive', true)->get();
+
+        return view('capstoneGroup.update', compact('group', 'useCases'));
+    }
+
+    public function updateCapstoneGroup(Request $request, $id){
+        $group = CapstoneGroup::findOrFail($id);
+
+        $request->validate([
+            'status' => 'required|in:approved,rejected',
+        ], [
+            'status.in' => 'Status harus "approved" atau "rejected".',
+        ]);
+
+        $group->update([
+            'status' => $request->status,
+        ]);
+        return redirect()->route('admin.manage-capstone-groups')->with('success', "Status kelompok {$group->group_name} berhasil diperbarui.");
+    }
+
     public function store(Request $request)
     {
         $request->validate([

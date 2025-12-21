@@ -39,6 +39,9 @@
                                     <span class="text-gray-600">Unknown</span>
                                 @endif
                             </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                <a href="{{ route('admin.edit-capstone-group', $group->id) }}" class="text-yellow-600 hover:text-yellow-900 mr-4">Edit</a>
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>

@@ -16,6 +16,7 @@
                         $dashboardActive = Request::routeIs('admin.dashboard');
                         $manageUsersActive = Request::routeIs('admin.manage-users');
                         $manageCapstoneGroupsActive = Request::routeIs('admin.manage-capstone-groups');
+                        $editCapstoneGroupActive = Request::routeIs('admin.edit-capstone-group');
                         $profileActive = Request::routeIs('profile');
                     @endphp
 
@@ -34,7 +35,7 @@
 
                     <a href="{{ route('admin.manage-capstone-groups') }}"
                         class="flex items-center p-2 text-base font-semibold rounded-lg transition duration-150
-                        {{ $manageCapstoneGroupsActive ? 'bg-blue-600 text-white shadow-md' : 'text-gray-700 hover:bg-gray-100' }}">
+                        {{ $manageCapstoneGroupsActive || $editCapstoneGroupActive ? 'bg-blue-600 text-white shadow-md' : 'text-gray-700 hover:bg-gray-100' }}">
                         Manage Capstone Groups
                      </a>
 
