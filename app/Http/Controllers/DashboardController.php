@@ -10,7 +10,8 @@ class DashboardController extends Controller
 {
     public function admin(){
         $totalStudent = User::where('role', 'user')->count();
-        return view('dashboard.admin', compact('totalStudent'));
+        $totalGroup = CapstoneGroup::count();
+        return view('dashboard.admin', compact('totalStudent', 'totalGroup'));
     }
 
     public function student(){

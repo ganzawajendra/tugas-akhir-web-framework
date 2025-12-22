@@ -18,6 +18,7 @@
                         $manageCapstoneGroupsActive = Request::routeIs('admin.manage-capstone-groups');
                         $editCapstoneGroupActive = Request::routeIs('admin.edit-capstone-group');
                         $profileActive = Request::routeIs('profile');
+                        $profileEditActive = Request::routeIs('profile.edit');
                     @endphp
 
                     <h2 class="text-xl font-bold text-gray-800 mb-6 border-b pb-2">Navigasi Admin</h2>
@@ -46,7 +47,7 @@
                     </a>
                     <a href="{{ route('profile') }}"
                         class="flex items-center p-2 text-base font-semibold rounded-lg transition duration-150
-                              {{ $profileActive ? 'bg-blue-600 text-white shadow-md' : 'text-gray-700 hover:bg-gray-100' }}">
+                              {{ $profileActive || $profileEditActive ? 'bg-blue-600 text-white shadow-md' : 'text-gray-700 hover:bg-gray-100' }}">
                         Profile
                     </a>
 
@@ -57,6 +58,7 @@
                             $profileActive = Request::routeIs('profile');
                             $capstoneGroupActive = Request::routeIs('student.capstone-group');
                             $addCapstoneGroupActive = Request::routeIs('student.capstone-group.add');
+                            $profileEditActive = Request::routeIs('profile.edit');
                         @endphp
 
                     <h2 class="text-xl font-bold text-gray-800 mb-6 border-b pb-2">Navigasi Student</h2>
@@ -71,19 +73,19 @@
                               Capstone Group
                             </a>
 
-                            <a href="#"
-                            class="flex items-center p-2 text-base font-semibold rounded-lg transition duration-150">
+                            <p
+                            class="flex items-center p-2 text-base font-semibold rounded-lg transition duration-150 text-gray-400">
                             Timeline
-                        </a>
+                        </p>
 
-                        <a href="#"
-                        class="flex items-center p-2 text-base font-semibold rounded-lg transition duration-150">
+                        <p
+                        class="flex items-center p-2 text-base font-semibold rounded-lg transition duration-150 text-gray-400">
                         Document
-                     </a>
+                     </p>
 
                     <a href="{{ route('profile') }}"
                         class="flex items-center p-2 text-base font-semibold rounded-lg transition duration-150
-                              {{ $profileActive ? 'bg-blue-600 text-white shadow-md' : 'text-gray-700 hover:bg-gray-100' }}">
+                              {{ $profileActive || $profileEditActive ? 'bg-blue-600 text-white shadow-md' : 'text-gray-700 hover:bg-gray-100' }}">
                             Profile
                     </a>
                     @endif

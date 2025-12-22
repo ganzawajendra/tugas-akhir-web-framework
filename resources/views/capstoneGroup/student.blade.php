@@ -29,6 +29,16 @@
                     <p class="text-green-700 font-medium text-sm">{{ $group->status }}</p>
                 </div>
             </div>
+        @elseif ($group->status === 'rejected')
+            <div class="bg-red-100 border-l-4 border-red-700 px-4 py-2 flex items-start justify-between rounded-md mb-5">
+                <div>
+                    <h2 class="text-lg font-medium text-red-700">Capstone Group Rejected</h2>
+                    <p class="text-sm text-gray-600">Gagal terdaftar di <span>{{ $group->group_name }}</span></p>
+                </div>
+                <div class="bg-red-200 px-2 py-1 rounded-md">
+                    <p class="text-red-700 font-medium text-sm">{{ $group->status }}</p>
+                </div>
+            </div>
         @endif
 
         <div class="flex gap-5 ">

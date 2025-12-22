@@ -3,7 +3,9 @@
 @section('title', 'Dashboard Tim')
 
 @section('dashboard_content')
-<h1 class="text-3xl font-bold text-gray-900 mb-6">Edit Detail Akun Anda</h1>
+    <div class="w-full border-b-2 border-gray-300 mb-6 pb-2">
+        <h1 class="text-3xl font-medium text-gray-900">Edit Detail Akun Anda</h1>
+    </div>
 
     @if (session('status'))
         <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4" role="alert">
